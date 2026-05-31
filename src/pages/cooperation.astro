@@ -1,0 +1,200 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  cooperationFaqs,
+  cooperationStatus,
+  cooperationSteps,
+  inquiryPaths,
+  lightTouchLinks,
+} from "../data/site";
+---
+
+<BaseLayout
+  title="合作 | Oliver Panda"
+  description="重申合作方式与门槛，并用一页严肃表单帮助潜在合作方直接发起商务沟通。"
+  keywords={["合作", "商务咨询", "AI 项目合作", "项目表单"]}
+  path="/cooperation"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Cooperation</p>
+          <h1>开启一次严肃合作。</h1>
+          <p class="page-lead">
+            如果你已经有明确业务场景、明确卡点，或者正准备验证一个值得投入的 AI 方向，这一页会帮你用最有效的信息发起第一次沟通。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container cooperation-layout">
+        <div class="cooperation-side">
+          <article class="cooperation-panel">
+            <p class="eyebrow">协作流程</p>
+            <h2>先判断是否匹配，再进入真正的交付。</h2>
+            <ol class="ordered-list">
+              {cooperationSteps.map((item) => <li>{item}</li>)}
+            </ol>
+          </article>
+
+          <article class="cooperation-panel">
+            <p class="eyebrow">当前状态</p>
+            <ul class="bullet-list">
+              {cooperationStatus.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+
+          <article class="cooperation-panel">
+            <p class="eyebrow">我通常合作的客户</p>
+            <div class="scenario-quick-grid">
+              {inquiryPaths.map((item) => (
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.fit}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        </div>
+
+        <div class="serious-form-card">
+          <div class="serious-form-head">
+            <p class="eyebrow">合作表单</p>
+            <h2>发出严肃的合作邀约</h2>
+            <p>我会亲自查看并回复，通常在 2 个工作日内。</p>
+          </div>
+
+          <form id="cooperation-form" class="serious-form">
+            <div class="form-grid">
+              <label>
+                <span>你的姓名 / 称呼</span>
+                <input name="name" type="text" placeholder="怎么称呼你" required />
+              </label>
+              <label>
+                <span>你的角色</span>
+                <input name="role" type="text" placeholder="创始人 / 负责人 / 技术负责人" required />
+              </label>
+              <label>
+                <span>公司 / 项目名称</span>
+                <input name="company" type="text" placeholder="你的公司或项目名" required />
+              </label>
+              <label>
+                <span>官网或介绍链接</span>
+                <input name="website" type="url" placeholder="https://example.com" />
+              </label>
+              <label>
+                <span>联系邮箱</span>
+                <input name="email" type="email" placeholder="你希望我回复到哪里" required />
+              </label>
+              <label>
+                <span>预算 / 资源状态</span>
+                <input name="budget" type="text" placeholder="如：先做试点 / 已有专项预算" />
+              </label>
+              <label class="field-span-2">
+                <span>当前业务背景</span>
+                <textarea name="background" rows="4" placeholder="这个项目为什么现在要做，它处在什么业务背景里" required></textarea>
+              </label>
+              <label class="field-span-2">
+                <span>当前最关键的问题</span>
+                <textarea name="problem" rows="4" placeholder="它为什么重要，不解决会带来什么影响" required></textarea>
+              </label>
+              <label class="field-span-2">
+                <span>你最想先验证的结果</span>
+                <textarea name="goal" rows="4" placeholder="比如效率、产能、正确性、治理、协同等方面的具体目标" required></textarea>
+              </label>
+              <label>
+                <span>预计启动时间</span>
+                <input name="timeline" type="text" placeholder="如：2 周内 / 本月内" />
+              </label>
+              <label>
+                <span>更方便的沟通方式</span>
+                <input name="contact" type="text" placeholder="微信 / 飞书 / 电话等" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">发出严肃的合作邀约</button>
+              <p id="cooperation-form-hint">提交后会直接打开邮件客户端，表单内容会自动带入。</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">轻入口</p>
+          <h2>如果你还没准备好正式提交，也可以先走轻一点的路径</h2>
+        </div>
+        <div class="light-link-row">
+          {lightTouchLinks.map((item) => (
+            <a class="button button-secondary" href={item.href}>{item.label}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">常见问题</p>
+          <h2>合作前最容易卡住的几个判断</h2>
+        </div>
+        <div class="faq-inline-grid">
+          {cooperationFaqs.slice(0, 4).map((item) => (
+            <article class="service-card">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    {`
+      const form = document.getElementById("cooperation-form");
+      const hint = document.getElementById("cooperation-form-hint");
+      if (form instanceof HTMLFormElement) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const formData = new FormData(form);
+          const get = (name) => String(formData.get(name) || "").trim();
+          const lines = [
+            "你好，我想发起一次合作沟通。",
+            "",
+            "姓名 / 称呼：" + get("name"),
+            "角色：" + get("role"),
+            "公司 / 项目名称：" + get("company"),
+            "官网或介绍链接：" + get("website"),
+            "联系邮箱：" + get("email"),
+            "预算 / 资源状态：" + get("budget"),
+            "当前业务背景：",
+            get("background"),
+            "",
+            "当前最关键的问题：",
+            get("problem"),
+            "",
+            "最想先验证的结果：",
+            get("goal"),
+            "",
+            "预计启动时间：" + get("timeline"),
+            "更方便的沟通方式：" + get("contact"),
+          ];
+
+          const subject = encodeURIComponent("合作咨询｜" + get("company") + "｜" + get("name"));
+          const body = encodeURIComponent(lines.join("\\n"));
+          window.location.href = "mailto:380425169@qq.com?subject=" + subject + "&body=" + body;
+
+          if (hint) {
+            hint.textContent = "已尝试打开邮件客户端。如果没有自动打开，可以直接复制表单内容发到 380425169@qq.com。";
+          }
+        });
+      }
+    `}
+  </script>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "name": "oliver-panda-case-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy:cf": "npm run build && wrangler pages deploy dist --project-name oliver-panda-case-site",
+    "deploy:cf:npx": "npm run build && npx wrangler pages deploy dist --project-name oliver-panda-case-site"
+  },
+  "devDependencies": {
+    "astro": "^6.3.5",
+    "typescript": "^6.0.3"
+  }
+}

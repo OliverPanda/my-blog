@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+.wrangler/
+.tmp/
+.npm-cache/
+
+*.log
+*.zip
+
+.claude/
+.hallmark/

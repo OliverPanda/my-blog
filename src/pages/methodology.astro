@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { methodologyChecklist, methodologyComparison } from "../data/site";
+---
+
+<BaseLayout
+  title="先做 MVP 还是先补链路 | Oliver Panda"
+  description="用更贴近真实业务判断的方式，区分什么时候该先做 MVP，什么时候更该先补关键链路。"
+  keywords={["MVP", "补链路", "方法论", "业务判断"]}
+  path="/methodology"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">方法论</p>
+          <h1>怎么判断一个项目该先做 MVP，还是先补关键链路。</h1>
+          <p class="page-lead">
+            很多项目不是做不做的问题，而是第一步切错了。这个判断的核心，不是技术栈，而是你当前最大的风险究竟是“方向未验证”还是“链路已失稳”。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="comparison-grid">
+          {methodologyComparison.map((item) => (
+            <article class="info-card">
+              <p class="eyebrow">{item.title}</p>
+              <h3>{item.summary}</h3>
+              <ul class="bullet-list">
+                {item.signals.map((signal) => <li>{signal}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">三步判断</p>
+          <h2>如果现场很复杂，先按这三个问题收敛</h2>
+        </div>
+        <div class="collaboration-grid">
+          {methodologyChecklist.map((item) => (
+            <article class="info-card">
+              <p>{item}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

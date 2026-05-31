@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MediaFrame from "../components/MediaFrame.astro";
+import { getCollection } from "astro:content";
+import { curatedTop5Ids } from "../data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const extendedProjects = projects.filter((project) => !curatedTop5Ids.includes(project.id));
+---
+
+<BaseLayout
+  title="延伸案例 | Oliver Panda"
+  description="不进入首页 TOP5 主画廊，但仍然能补充能力版图和业务理解方式的延伸案例列表。"
+  keywords={["延伸案例", "案例列表", "项目展示"]}
+  path="/extended-cases"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">延伸案例</p>
+          <h1>不进首页主画廊，但仍值得看的补充案例。</h1>
+          <p class="page-lead">
+            首页只保留更容易触发合作咨询的 5 个主案例。这里收纳其他项目，用来补充你对我能力版图和问题判断方式的理解。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="gallery-grid extended-gallery-grid">
+          {extendedProjects.map((project) => (
+            <article class="gallery-card">
+              <MediaFrame
+                src={project.data.heroImage}
+                alt={`${project.data.title} 预览图`}
+                aspect="wide"
+                className="gallery-media"
+              />
+              <div class="gallery-copy">
+                <div class="case-topline">
+                  <span class="case-type">{project.data.type}</span>
+                </div>
+                <h3>{project.data.title}</h3>
+                <p class="gallery-summary">{project.data.summary}</p>
+                <p class="case-scenario-lead">{project.data.scenarioLead}</p>
+                <a class="text-link" href={`/projects/${project.id}/`}>查看完整案例</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 7680 4320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11161a"/>
+      <stop offset="55%" stop-color="#181c20"/>
+      <stop offset="100%" stop-color="#1f2429"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#f2eadf"/>
+    </linearGradient>
+    <linearGradient id="panelDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2328"/>
+      <stop offset="100%" stop-color="#15191d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#bc7627"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#000" flood-opacity="0.26"/>
+    </filter>
+    <style>
+      .title { font: 700 84px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #f7f2ea; letter-spacing: 0; }
+      .subtitle { font: 400 34px "PingFang SC", "Microsoft YaHei", sans-serif; fill: rgba(247,242,234,.72); }
+      .chip { font: 700 26px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f766e; }
+      .panel-title { font: 700 44px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #171412; }
+      .panel-title-light { font: 700 44px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #f7f2ea; }
+      .kicker { font: 700 20px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f766e; letter-spacing: 3px; }
+      .kicker-light { font: 700 20px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #7bd2c5; letter-spacing: 3px; }
+      .body { font: 400 22px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f544b; }
+      .body-light { font: 400 22px "PingFang SC", "Microsoft YaHei", sans-serif; fill: rgba(247,242,234,.74); }
+      .small { font: 700 18px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #85776c; }
+      .small-dark { font: 700 18px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6d5f54; }
+      .card-h { font: 700 28px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #171412; }
+      .card-h-light { font: 700 28px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #fffaf1; }
+      .card-p { font: 400 20px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f544b; }
+      .card-p-light { font: 400 20px "PingFang SC", "Microsoft YaHei", sans-serif; fill: rgba(255,250,241,.76); }
+      .pill { font: 700 18px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f544b; }
+      .pill-light { font: 700 18px "PingFang SC", "Microsoft YaHei", sans-serif; fill: rgba(255,250,241,.82); }
+      .mono { font: 700 18px "SFMono-Regular", Consolas, monospace; fill: #0f766e; letter-spacing: 2px; }
+    </style>
+  </defs>
+
+  <rect width="7680" height="4320" fill="url(#bg)"/>
+
+  <rect x="60" y="52" width="7560" height="212" rx="18" fill="#12171b" opacity="0.9" filter="url(#shadow)"/>
+  <rect x="60" y="52" width="7560" height="8" rx="4" fill="url(#accent)"/>
+  <text x="110" y="140" class="title">Oliver Panda 网站排版总稿</text>
+  <text x="110" y="190" class="subtitle">把首页、案例研究、项目详情、实验产品、关于、方法论、合作、FAQ、延伸案例与简历，统一成一套更清晰的商业案例叙事。</text>
+  <g>
+    <rect x="5660" y="102" width="170" height="52" rx="26" fill="#ffffff" opacity="0.06"/>
+    <text x="5704" y="136" class="pill-light">首页优先</text>
+    <rect x="5845" y="102" width="186" height="52" rx="26" fill="#ffffff" opacity="0.06"/>
+    <text x="5888" y="136" class="pill-light">案例先行</text>
+    <rect x="6045" y="102" width="210" height="52" rx="26" fill="#ffffff" opacity="0.06"/>
+    <text x="6088" y="136" class="pill-light">合作入口清晰</text>
+  </g>
+
+  <!-- layout constants -->
+  <!-- panel size: 1496 x 1910 -->
+
+  <!-- 1 Home -->
+  <g transform="translate(50,320)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <rect x="28" y="20" width="16" height="16" rx="8" fill="#0f766e"/>
+    <rect x="52" y="20" width="16" height="16" rx="8" fill="#bc7627"/>
+    <text x="82" y="39" class="small-dark">首页</text>
+    <text x="28" y="120" class="kicker">FIRST VIEW</text>
+    <text x="28" y="176" class="panel-title">把 AI 交付说清楚</text>
+    <text x="28" y="218" class="body">首屏先回答三个问题：我能帮谁、解决什么、下一步点哪里。</text>
+    <rect x="28" y="264" width="860" height="630" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="56" y="298" width="320" height="22" rx="11" fill="#0f766e" opacity="0.16"/>
+    <rect x="56" y="346" width="610" height="56" rx="10" fill="#f1e7da"/>
+    <rect x="56" y="422" width="760" height="140" rx="14" fill="#f7f1e8"/>
+    <rect x="56" y="582" width="760" height="140" rx="14" fill="#f7f1e8"/>
+    <rect x="56" y="742" width="760" height="102" rx="14" fill="#f7f1e8"/>
+    <text x="82" y="382" class="card-h">面向真实业务的 AI 系统交付</text>
+    <text x="82" y="455" class="card-p">适合已经有业务场景、预算和决策链的团队。</text>
+    <text x="82" y="610" class="card-h">业务判断</text>
+    <text x="82" y="644" class="card-p">先看你的问题是不是 AI MVP、关键链路或增长自动化。</text>
+    <text x="82" y="770" class="card-h">案例 / 产品 / 合作入口</text>
+    <text x="82" y="802" class="card-p">把案例、产品和合作入口拆开，减少首屏迷失。</text>
+    <rect x="918" y="264" width="550" height="630" rx="18" fill="#172026"/>
+    <text x="946" y="320" class="kicker-light">适合先聊的场景</text>
+    <rect x="946" y="352" width="494" height="138" rx="14" fill="#ffffff" opacity="0.06"/>
+    <rect x="946" y="506" width="494" height="138" rx="14" fill="#ffffff" opacity="0.06"/>
+    <rect x="946" y="660" width="494" height="138" rx="14" fill="#ffffff" opacity="0.06"/>
+    <text x="970" y="406" class="card-h-light">内容生产进入持续交付</text>
+    <text x="970" y="438" class="card-p-light">从样片实验，变成稳定产能。</text>
+    <text x="970" y="560" class="card-h-light">业务主链路已经在线</text>
+    <text x="970" y="592" class="card-p-light">订单、履约、支付、协同需要补强。</text>
+    <text x="970" y="714" class="card-h-light">增长动作高度重复</text>
+    <text x="970" y="746" class="card-p-light">把人工动作收进系统。</text>
+    <rect x="28" y="928" width="1440" height="58" rx="16" fill="#0f766e" opacity="0.08"/>
+    <text x="52" y="964" class="mono">01</text>
+    <text x="128" y="964" class="small-dark">唯一联系人即交付负责人</text>
+    <text x="520" y="964" class="small-dark">先切最值钱的一段</text>
+    <text x="900" y="964" class="small-dark">案例证明交付方式</text>
+    <rect x="28" y="1014" width="1440" height="800" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <text x="56" y="1072" class="kicker">SERVICE</text>
+    <text x="56" y="1126" class="card-h">服务能力从这里进入</text>
+    <rect x="56" y="1168" width="420" height="250" rx="16" fill="#f8f3eb"/>
+    <rect x="496" y="1168" width="420" height="250" rx="16" fill="#f8f3eb"/>
+    <rect x="936" y="1168" width="500" height="250" rx="16" fill="#f8f3eb"/>
+    <rect x="56" y="1440" width="1380" height="330" rx="16" fill="#f4ede4"/>
+    <text x="84" y="1232" class="card-h">AIGC 内容工厂</text>
+    <text x="84" y="1268" class="card-p">剧本、素材、角色和成片放进同一条生产链。</text>
+    <text x="524" y="1232" class="card-h">多智能体业务编排</text>
+    <text x="524" y="1268" class="card-p">把流程从实验拉进可治理状态。</text>
+    <text x="964" y="1232" class="card-h">模型工程化部署</text>
+    <text x="964" y="1268" class="card-p">优先解决上线稳定性和团队接手问题。</text>
+    <text x="84" y="1510" class="card-h">底部 CTA</text>
+    <text x="84" y="1550" class="card-p">如果你的业务已经在线，首页应直接把你带到合作判断，而不是散落的自我介绍。</text>
+  </g>
+
+  <!-- 2 Case Studies -->
+  <g transform="translate(1572,320)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">案例研究</text>
+    <text x="28" y="120" class="kicker">CASE STUDIES</text>
+    <text x="28" y="176" class="panel-title">先看业务问题，再看结果怎么落下去</text>
+    <text x="28" y="218" class="body">每个案例都按照商业合作方的判断路径组织，而不是技术文档结构。</text>
+    <rect x="28" y="270" width="1440" height="110" rx="18" fill="#172026"/>
+    <text x="56" y="322" class="card-h-light">首页只放最强的 5 个案例，其他内容收进延伸案例页</text>
+    <text x="56" y="354" class="card-p-light">降低首屏信息噪音，让浏览者先抓住最相关的业务场景。</text>
+    <rect x="28" y="412" width="704" height="500" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="764" y="412" width="704" height="500" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="28" y="940" width="704" height="500" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="764" y="940" width="704" height="500" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="56" y="446" width="648" height="160" rx="14" fill="#f3eadf"/>
+    <rect x="792" y="446" width="648" height="160" rx="14" fill="#f3eadf"/>
+    <rect x="56" y="974" width="648" height="160" rx="14" fill="#f3eadf"/>
+    <rect x="792" y="974" width="648" height="160" rx="14" fill="#f3eadf"/>
+    <text x="56" y="670" class="kicker">TOP 01</text>
+    <text x="56" y="724" class="card-h">停车租赁业务中台</text>
+    <text x="56" y="760" class="card-p">核心链路补强、状态收拢、后台治理。</text>
+    <text x="792" y="670" class="kicker">TOP 02</text>
+    <text x="792" y="724" class="card-h">Auto Mail</text>
+    <text x="792" y="760" class="card-p">外贸获客自动化与持续跟进。</text>
+    <text x="56" y="1198" class="kicker">TOP 03</text>
+    <text x="56" y="1252" class="card-h">AI Video Factory Pro</text>
+    <text x="56" y="1288" class="card-p">从样片实验走向生产流水线。</text>
+    <text x="792" y="1198" class="kicker">TOP 04</text>
+    <text x="792" y="1252" class="card-h">Cyber Company</text>
+    <text x="792" y="1288" class="card-p">组织级流程治理与审批控制台。</text>
+    <rect x="28" y="1474" width="1440" height="360" rx="18" fill="#f4ede4"/>
+    <text x="56" y="1540" class="card-h">每个案例都用同一套章节</text>
+    <text x="56" y="1580" class="card-p">项目背景 / 契机、业务问题、解决方案、客户价值、ROI 抓手、落地经验总结。</text>
+    <text x="56" y="1640" class="small-dark">这样用户不需要重新学习结构，才能更快判断这个项目像不像自己的问题。</text>
+  </g>
+
+  <!-- 3 Project detail -->
+  <g transform="translate(3094,320)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">项目详情</text>
+    <text x="28" y="120" class="kicker">PROJECT DETAIL</text>
+    <text x="28" y="176" class="panel-title">项目页要像商业案例，不像技术日志</text>
+    <text x="28" y="218" class="body">先用摘要块把判断信息摆出来，再展开背景、问题、方案、价值和经验。</text>
+    <rect x="28" y="272" width="932" height="238" rx="18" fill="#172026"/>
+    <text x="56" y="328" class="kicker-light">快速判断</text>
+    <text x="56" y="382" class="panel-title-light">这类项目通常值得先做</text>
+    <text x="56" y="424" class="body-light">因为它要解决的不是单页功能，而是业务链路和协同效率。</text>
+    <rect x="982" y="272" width="486" height="238" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <text x="1010" y="332" class="card-h">项目速览</text>
+    <text x="1010" y="372" class="card-p">类型 / 背景 / 关键结果 / 协作方式</text>
+    <text x="1010" y="414" class="card-p">左边讲问题，右边放证据。</text>
+    <rect x="28" y="540" width="912" height="1100" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="976" y="540" width="492" height="1100" rx="18" fill="#f4ede4"/>
+    <text x="56" y="606" class="kicker">BODY</text>
+    <text x="56" y="660" class="card-h">背景 / 问题 / 方案 / 价值</text>
+    <rect x="56" y="704" width="848" height="150" rx="14" fill="#f5efe6"/>
+    <rect x="56" y="880" width="848" height="150" rx="14" fill="#f5efe6"/>
+    <rect x="56" y="1056" width="848" height="150" rx="14" fill="#f5efe6"/>
+    <rect x="56" y="1232" width="848" height="150" rx="14" fill="#f5efe6"/>
+    <text x="84" y="768" class="card-h">项目背景 / 契机</text>
+    <text x="84" y="804" class="card-p">为什么此时启动，业务背景是什么。</text>
+    <text x="84" y="944" class="card-h">业务问题</text>
+    <text x="84" y="980" class="card-p">到底卡在产能、流程、协同还是稳定性。</text>
+    <text x="84" y="1120" class="card-h">解决方案</text>
+    <text x="84" y="1156" class="card-p">如何把问题拆成可交付的系统。</text>
+    <text x="84" y="1296" class="card-h">客户价值 / ROI 抓手</text>
+    <text x="84" y="1332" class="card-p">减少返工、提升人效、补强关键链路。</text>
+    <text x="1004" y="606" class="kicker">EVIDENCE</text>
+    <rect x="1004" y="644" width="428" height="170" rx="14" fill="#fffdf9"/>
+    <rect x="1004" y="832" width="428" height="170" rx="14" fill="#fffdf9"/>
+    <rect x="1004" y="1020" width="428" height="170" rx="14" fill="#fffdf9"/>
+    <rect x="1004" y="1208" width="428" height="170" rx="14" fill="#fffdf9"/>
+    <text x="1032" y="704" class="card-h">落地证据</text>
+    <text x="1032" y="736" class="card-p">截图 / 流程图 / 结果图。</text>
+    <text x="1032" y="892" class="card-h">ROI 抓手</text>
+    <text x="1032" y="924" class="card-p">哪里最省钱、最提效。</text>
+    <text x="1032" y="1080" class="card-h">落地经验总结</text>
+    <text x="1032" y="1112" class="card-p">合作中学到什么。</text>
+    <text x="1032" y="1268" class="card-h">补充说明</text>
+    <text x="1032" y="1300" class="card-p">边界、假设与下一步。</text>
+  </g>
+
+  <!-- 4 Products -->
+  <g transform="translate(4616,320)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">实验产品</text>
+    <text x="28" y="120" class="kicker">PRODUCT LAB</text>
+    <text x="28" y="176" class="panel-title">产品页要像样板间，而不是功能清单</text>
+    <text x="28" y="218" class="body">每个产品都展示一段明确能力：内容、销售、治理或工具化流程。</text>
+    <rect x="28" y="272" width="540" height="1470" rx="18" fill="#172026"/>
+    <text x="56" y="334" class="kicker-light">产品实验室定位</text>
+    <text x="56" y="392" class="panel-title-light">这些产品证明我能把能力沉淀成长期可用形态。</text>
+    <text x="56" y="446" class="body-light">左侧做解释，右侧做可见的产品样机，避免只剩口号。</text>
+    <rect x="614" y="272" width="854" height="472" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="614" y="768" width="854" height="472" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="614" y="1264" width="854" height="478" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="644" y="304" width="794" height="180" rx="14" fill="#f4ede4"/>
+    <rect x="644" y="800" width="794" height="180" rx="14" fill="#f4ede4"/>
+    <rect x="644" y="1296" width="794" height="180" rx="14" fill="#f4ede4"/>
+    <text x="644" y="542" class="card-h">Auto Mail</text>
+    <text x="644" y="578" class="card-p">找客户、挖邮箱、写开发信、跟进。</text>
+    <text x="644" y="1038" class="card-h">AI Video Factory Pro</text>
+    <text x="644" y="1074" class="card-p">视频生成从实验升级为流水线。</text>
+    <text x="644" y="1540" class="card-h">Cyber Company</text>
+    <text x="644" y="1576" class="card-p">面向组织的多智能流程控制台。</text>
+    <rect x="28" y="1770" width="1440" height="90" rx="16" fill="#f4ede4"/>
+    <text x="56" y="1826" class="small-dark">产品页的重点不是功能更多，而是让人判断这是不是一条可持续复用的能力链。</text>
+  </g>
+
+  <!-- 5 About -->
+  <g transform="translate(6138,320)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">关于</text>
+    <text x="28" y="120" class="kicker">ABOUT</text>
+    <text x="28" y="176" class="panel-title">关于页应该解释为什么你值得被合作</text>
+    <text x="28" y="218" class="body">不是自我介绍堆满，而是合作风格、履历锚点和判断方式清楚。</text>
+    <rect x="28" y="272" width="470" height="520" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="524" y="272" width="944" height="520" rx="18" fill="#172026"/>
+    <text x="56" y="334" class="kicker">BIO</text>
+    <text x="56" y="390" class="card-h">合作理念</text>
+    <rect x="56" y="430" width="410" height="94" rx="14" fill="#f4ede4"/>
+    <rect x="56" y="540" width="410" height="94" rx="14" fill="#f4ede4"/>
+    <rect x="56" y="650" width="410" height="94" rx="14" fill="#f4ede4"/>
+    <text x="84" y="486" class="card-p">深度而非广度</text>
+    <text x="84" y="596" class="card-p">交付工程，不是算法论文</text>
+    <text x="84" y="706" class="card-p">技术为商业服务</text>
+    <text x="552" y="336" class="kicker-light">履历锚点</text>
+    <text x="552" y="392" class="panel-title-light">用三段经历解释我为什么更像交付型合作者</text>
+    <rect x="552" y="436" width="884" height="88" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="552" y="548" width="884" height="88" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="552" y="660" width="884" height="88" rx="12" fill="#ffffff" opacity="0.06"/>
+    <text x="580" y="492" class="card-h-light">政企复杂项目与规范统一</text>
+    <text x="580" y="604" class="card-h-light">工程化、性能优化和效率工具</text>
+    <text x="580" y="716" class="card-h-light">多端交付与真实经营场景</text>
+    <rect x="28" y="826" width="1440" height="430" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <text x="56" y="892" class="kicker">TIMELINE</text>
+    <rect x="56" y="942" width="320" height="32" rx="16" fill="#f1e7da"/>
+    <rect x="56" y="992" width="620" height="32" rx="16" fill="#f1e7da"/>
+    <rect x="56" y="1042" width="420" height="32" rx="16" fill="#f1e7da"/>
+    <text x="58" y="1108" class="card-p">时间线不要铺太多句子，重点是让客户快速理解：你是做过真实项目交付的人。</text>
+    <rect x="28" y="1290" width="1440" height="548" rx="18" fill="#f4ede4"/>
+    <text x="56" y="1356" class="kicker">NEXT STEP</text>
+    <text x="56" y="1410" class="card-h">如果你在找一个能独立思考、全栈交付的 AI 合作方，这里就是入口。</text>
+    <rect x="56" y="1480" width="360" height="86" rx="43" fill="#0f766e"/>
+    <rect x="436" y="1480" width="360" height="86" rx="43" fill="#ffffff" opacity="0.7"/>
+    <text x="116" y="1532" class="pill-light">开始严肃对话</text>
+    <text x="520" y="1532" class="pill">先看案例研究</text>
+    <text x="56" y="1654" class="card-p">结尾要把用户拉回合作路径，而不是停在身份陈述上。</text>
+  </g>
+
+  <!-- 6 Methodology -->
+  <g transform="translate(50,2256)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">方法论</text>
+    <text x="28" y="120" class="kicker">METHODOLOGY</text>
+    <text x="28" y="176" class="panel-title">先做 MVP 还是先补链路，要一眼分出来</text>
+    <text x="28" y="218" class="body">这一页应该像决策图，不像长文解释，目的是快速让客户自我归类。</text>
+    <rect x="28" y="272" width="1440" height="180" rx="18" fill="#172026"/>
+    <text x="56" y="336" class="card-h-light">核心原则：先判断现在最大的风险，是方向错了，还是链路不稳。</text>
+    <text x="56" y="392" class="card-p-light">把合作拆成三个判断：MVP、链路、增长提效。</text>
+    <rect x="28" y="480" width="712" height="750" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="756" y="480" width="712" height="750" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <text x="56" y="546" class="kicker">OPTION A</text>
+    <text x="56" y="600" class="card-h">先做 MVP</text>
+    <text x="56" y="642" class="card-p">适合方向已定，但还没有真正上线的最小闭环。</text>
+    <rect x="56" y="692" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <rect x="56" y="842" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <rect x="56" y="992" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <text x="84" y="770" class="small-dark">验证用户是否会用</text>
+    <text x="84" y="920" class="small-dark">验证流程是否能跑</text>
+    <text x="84" y="1070" class="small-dark">验证价值是否值得继续投</text>
+    <text x="784" y="546" class="kicker">OPTION B</text>
+    <text x="784" y="600" class="card-h">先补链路</text>
+    <text x="784" y="642" class="card-p">适合系统已经在线，但核心链路反复出问题。</text>
+    <rect x="784" y="692" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <rect x="784" y="842" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <rect x="784" y="992" width="648" height="130" rx="14" fill="#f4ede4"/>
+    <text x="812" y="770" class="small-dark">订单 / 履约 / 支付</text>
+    <text x="812" y="920" class="small-dark">错误口径 / 人工补救</text>
+    <text x="812" y="1070" class="small-dark">稳定性和运营可控</text>
+    <rect x="28" y="1268" width="1440" height="520" rx="18" fill="#f4ede4"/>
+    <text x="56" y="1334" class="kicker">THIRD STEP</text>
+    <text x="56" y="1388" class="card-h">最后才是扩展与自动化</text>
+    <text x="56" y="1430" class="card-p">从判断路径变成合作路径，避免一开始就做得太大。</text>
+  </g>
+
+  <!-- 7 Cooperation -->
+  <g transform="translate(1572,2256)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">合作</text>
+    <text x="28" y="120" class="kicker">COOPERATION</text>
+    <text x="28" y="176" class="panel-title">合作页应该把下一步说得非常明确</text>
+    <text x="28" y="218" class="body">让客户知道：怎么联系、先说什么、什么情况适合开始。</text>
+    <rect x="28" y="272" width="924" height="1216" rx="18" fill="#172026"/>
+    <text x="56" y="338" class="kicker-light">合作表单</text>
+    <text x="56" y="392" class="panel-title-light">把业务背景、当前卡点、最想验证的结果先讲清楚。</text>
+    <rect x="56" y="450" width="420" height="86" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="500" y="450" width="420" height="86" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="56" y="560" width="864" height="110" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="56" y="694" width="864" height="110" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="56" y="828" width="864" height="220" rx="12" fill="#ffffff" opacity="0.06"/>
+    <rect x="56" y="1084" width="210" height="70" rx="35" fill="#0f766e"/>
+    <text x="86" y="1130" class="pill-light">发起合作判断</text>
+    <text x="56" y="1222" class="body-light">表单不是为了收集信息，而是为了让第一次沟通直接进入判断。</text>
+    <rect x="992" y="272" width="476" height="368" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="992" y="664" width="476" height="368" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="992" y="1056" width="476" height="432" rx="18" fill="#f4ede4"/>
+    <text x="1020" y="338" class="card-h">协作流程</text>
+    <text x="1020" y="380" class="card-p">先判断是否匹配，再进入策略沟通。</text>
+    <text x="1020" y="442" class="small-dark">1. 提交业务背景</text>
+    <text x="1020" y="494" class="small-dark">2. 判断是否值得做</text>
+    <text x="1020" y="546" class="small-dark">3. 再定范围与里程碑</text>
+    <text x="1020" y="730" class="card-h">当前状态</text>
+    <text x="1020" y="772" class="card-p">只保留 1 个深度合作名额。</text>
+    <text x="1020" y="834" class="small-dark">适合已有明确预算和决策链的团队。</text>
+    <rect x="1020" y="1128" width="420" height="88" rx="44" fill="#172026"/>
+    <text x="1090" y="1180" class="pill-light">邮件咨询</text>
+    <text x="1020" y="1266" class="card-h">轻入口</text>
+    <text x="1020" y="1308" class="card-p">先看案例、先看方法、先看产品样板。</text>
+  </g>
+
+  <!-- 8 FAQ -->
+  <g transform="translate(3094,2256)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">FAQ</text>
+    <text x="28" y="120" class="kicker">FAQ</text>
+    <text x="28" y="176" class="panel-title">FAQ 不是补充页，是消除犹豫页</text>
+    <text x="28" y="218" class="body">问题要集中回应三件事：适不适合、怎么开始、什么情况下不建议做。</text>
+    <rect x="28" y="272" width="1440" height="190" rx="18" fill="#172026"/>
+    <text x="56" y="338" class="card-h-light">如果你现在只是想做个表面 AI 展示，这类项目通常不建议现在启动。</text>
+    <text x="56" y="390" class="card-p-light">FAQ 要主动把边界讲出来，而不是只回答乐观问题。</text>
+    <rect x="28" y="490" width="1440" height="246" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="28" y="758" width="1440" height="246" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="28" y="1026" width="1440" height="246" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="28" y="1294" width="1440" height="246" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="28" y="1562" width="1440" height="246" rx="18" fill="#f4ede4"/>
+    <text x="56" y="558" class="card-h">问题还没完全想清楚，适合直接沟通吗？</text>
+    <text x="56" y="606" class="card-p">带着最想解决的核心问题来就行，先判断第一步做什么最值钱。</text>
+    <text x="56" y="826" class="card-h">更适合从完整项目开始，还是先补一段关键链路？</text>
+    <text x="56" y="874" class="card-p">通常先补一段高价值闭环更稳妥，也更容易验证结果。</text>
+    <text x="56" y="1094" class="card-h">内部已经有技术团队，还有合作空间吗？</text>
+    <text x="56" y="1142" class="card-p">有。重点是拆问题、补链路、沉淀交付，而不是替代团队。</text>
+    <text x="56" y="1362" class="card-h">哪些情况不建议现在就做？</text>
+    <text x="56" y="1410" class="card-p">目标模糊、没人推进、只想先展示 AI 的情况，通常更适合先收敛问题。</text>
+    <text x="56" y="1628" class="card-h">结尾 CTA</text>
+    <text x="56" y="1670" class="card-p">把 FAQ 作为最后的转化辅助，承接不确定的用户。</text>
+  </g>
+
+  <!-- 9 Extended cases -->
+  <g transform="translate(4616,2256)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">延伸案例</text>
+    <text x="28" y="120" class="kicker">EXTENDED CASES</text>
+    <text x="28" y="176" class="panel-title">延伸案例页负责补足能力版图，不抢主画廊焦点</text>
+    <text x="28" y="218" class="body">这是次级入口，显示更多项目，但不打断主线叙事。</text>
+    <rect x="28" y="272" width="1440" height="142" rx="18" fill="#172026"/>
+    <text x="56" y="336" class="card-h-light">主画廊只放最强案例，延伸案例收纳补充类型。</text>
+    <text x="56" y="382" class="card-p-light">这样首页更聚焦，能力图谱更完整。</text>
+    <rect x="28" y="438" width="716" height="760" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="756" y="438" width="716" height="360" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="756" y="838" width="716" height="360" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="56" y="472" width="652" height="180" rx="14" fill="#f4ede4"/>
+    <rect x="784" y="472" width="652" height="120" rx="14" fill="#f4ede4"/>
+    <rect x="784" y="872" width="652" height="120" rx="14" fill="#f4ede4"/>
+    <text x="56" y="712" class="card-h">Cyberpunk Company 多智能流程管理中台</text>
+    <text x="56" y="754" class="card-p">组织级治理、预算、审批与异常处理。</text>
+    <text x="784" y="664" class="card-h">Crowdwise 用户故事 / 用户流程</text>
+    <text x="784" y="706" class="card-p">补充产品思维和流程设计能力。</text>
+    <text x="784" y="1064" class="card-h">其他延伸样本</text>
+    <text x="784" y="1106" class="card-p">用于证明这不是单一类型的项目站。</text>
+    <rect x="28" y="1242" width="1440" height="540" rx="18" fill="#f4ede4"/>
+    <text x="56" y="1308" class="kicker">GALLERY NOTES</text>
+    <text x="56" y="1360" class="card-h">延伸案例的视觉重点是“补充”，不是“堆满”。</text>
+    <text x="56" y="1410" class="card-p">这一页建议保留更多留白和更少的案例密度，避免抢掉主案例和合作入口的注意力。</text>
+  </g>
+
+  <!-- 10 Resume -->
+  <g transform="translate(6138,2256)">
+    <rect width="1496" height="1910" rx="22" fill="url(#panel)" filter="url(#shadow)"/>
+    <rect width="1496" height="72" rx="22" fill="#f8f3eb"/>
+    <text x="28" y="39" class="small-dark">简历</text>
+    <text x="28" y="120" class="kicker">RESUME</text>
+    <text x="28" y="176" class="panel-title">简历页更像可打印的证据页，不是导航入口</text>
+    <text x="28" y="218" class="body">这页要保持克制、结构清楚，减少彩色装饰，强化事实和时间线。</text>
+    <rect x="28" y="272" width="1440" height="1540" rx="18" fill="#fffdfa" stroke="#eadfcf"/>
+    <rect x="60" y="304" width="470" height="160" rx="10" fill="#f4ede4"/>
+    <rect x="550" y="304" width="880" height="160" rx="10" fill="#f4ede4"/>
+    <text x="88" y="378" class="card-h">一页版简历</text>
+    <text x="88" y="418" class="card-p">产品经理 / AI 应用开发工程师 / CTO</text>
+    <text x="584" y="378" class="card-h">目标岗位与摘要</text>
+    <text x="584" y="418" class="card-p">这里用紧凑纸面结构，辅助合作方快速浏览。</text>
+    <rect x="60" y="496" width="1368" height="110" rx="10" fill="#f8f3eb"/>
+    <rect x="60" y="628" width="1368" height="110" rx="10" fill="#f8f3eb"/>
+    <rect x="60" y="760" width="1368" height="110" rx="10" fill="#f8f3eb"/>
+    <rect x="60" y="892" width="1368" height="110" rx="10" fill="#f8f3eb"/>
+    <text x="88" y="560" class="card-h">2019 - 2024  海康威视</text>
+    <text x="88" y="692" class="card-h">2018 - 2019  悦跑圈</text>
+    <text x="88" y="824" class="card-h">2016 - 2018  早期商城 / 移动端</text>
+    <text x="88" y="956" class="card-h">能力标签 / 工程化 / 交付 / 产品化</text>
+    <rect x="60" y="1048" width="1368" height="700" rx="10" fill="#f4ede4"/>
+    <text x="88" y="1116" class="kicker">LAYOUT NOTE</text>
+    <text x="88" y="1170" class="card-h">简历页的视觉语言应更轻、更窄、更规整</text>
+    <text x="88" y="1212" class="card-p">保留纸面感，去掉过多营销卡片，和主站形成清晰区分。</text>
+    <text x="88" y="1280" class="small-dark">这页适合打印或专门分享，不建议放到主导航的显眼位置。</text>
+  </g>
+
+  <text x="60" y="4308" class="subtitle">设计主线：统一的暖中性色 + 深绿强调 + 金色辅助，首页先给判断，案例页给证据，合作页给下一步。</text>
+</svg>

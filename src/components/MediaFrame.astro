@@ -1,0 +1,95 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props {
+  src?: string;
+  alt: string;
+  caption?: string;
+  kind?: "image" | "video";
+  aspect?: "landscape" | "portrait" | "square" | "wide";
+  label?: string;
+  className?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  kind,
+  aspect = "landscape",
+  label = "案例素材占位",
+  className,
+} = Astro.props;
+
+const normalizedSrc = src?.trim();
+const inferredKind =
+  kind ?? (normalizedSrc && /\.(mp4|webm|mov)$/i.test(normalizedSrc) ? "video" : "image");
+const isRemote = normalizedSrc ? /^https?:\/\//i.test(normalizedSrc) : false;
+const localAssetPath = normalizedSrc
+  ? join(process.cwd(), "public", normalizedSrc.replace(/^\/+/, "").replace(/\//g, "\\"))
+  : "";
+const hasAsset = Boolean(normalizedSrc && (isRemote || existsSync(localAssetPath)));
+const aspectClass = `media-${aspect}`;
+const lightboxId = `media-lightbox-${Math.random().toString(36).slice(2)}`;
+---
+
+<figure class:list={["media-frame", aspectClass, !hasAsset && "media-missing", className]}>
+  {hasAsset ? (
+    inferredKind === "video" ? (
+      <video controls preload="metadata" poster={normalizedSrc}>
+        <source src={normalizedSrc} type="video/mp4" />
+      </video>
+    ) : (
+      <>
+        <button
+          class="media-zoom-trigger"
+          type="button"
+          data-media-dialog={lightboxId}
+          aria-label={`放大查看：${alt}`}
+        >
+          <img src={normalizedSrc} alt={alt} loading="lazy" />
+        </button>
+        <dialog class="media-lightbox" id={lightboxId} aria-label={`放大图片：${alt}`}>
+          <button class="media-lightbox-close" type="button" data-media-close aria-label="关闭放大图片">
+            关闭
+          </button>
+          <img src={normalizedSrc} alt={alt} loading="lazy" />
+        </dialog>
+      </>
+    )
+  ) : (
+    <div class="media-placeholder" role="img" aria-label={alt}>
+      <span>{label}</span>
+      <p>{caption ?? alt}</p>
+    </div>
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script is:inline>
+  if (!window.__mediaLightboxBound) {
+    window.__mediaLightboxBound = true;
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-media-dialog]");
+      if (trigger) {
+        const dialog = document.getElementById(trigger.dataset.mediaDialog);
+        if (dialog && typeof dialog.showModal === "function") {
+          dialog.showModal();
+        }
+        return;
+      }
+
+      const closeButton = event.target.closest("[data-media-close]");
+      if (closeButton) {
+        closeButton.closest("dialog")?.close();
+        return;
+      }
+
+      if (event.target instanceof HTMLDialogElement && event.target.classList.contains("media-lightbox")) {
+        event.target.close();
+      }
+    });
+  }
+</script>

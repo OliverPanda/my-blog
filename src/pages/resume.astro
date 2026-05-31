@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactEmail, githubUrl } from "../data/site";
+
+
+const profileTags = [
+  "AI 产品从 0 到 1",
+  "复杂业务链路梳理",
+  "全栈工程交付",
+  "多 Agent / 自动化",
+  "商业 ROI 判断",
+];
+
+const projects = [
+  {
+    title: "即闲户外装备租赁系统",
+    type: "业务系统 / 小程序 / 后台 / 后端",
+    fit: "能接住真实经营链路",
+    points: [
+      "围绕租赁业务的订单、金额、支付、配送、履约和后台协同，收敛成同一条可控业务主线。",
+      "重点处理金额口径、订单状态、配送定位、部署接手和运维稳定性，降低人工对账与售后扯皮风险。",
+      "适合展示产品经理的业务建模能力、AI 应用开发工程师的全栈落地能力，以及 CTO 视角的系统接手能力。",
+    ],
+  },
+  {
+    title: "AI Video Factory Pro 视频生产流水线",
+    type: "AI 内容生产 / 工作流编排 / Node.js CLI",
+    fit: "能把 AI 能力产品化",
+    points: [
+      "把剧本拆解、角色设定、图像生成、配音、视频装配和最终合成串成可复用生产链。",
+      "设计过程留痕、异常中断续跑、局部返工和质量把关机制，解决内容团队持续出片时的返工与一致性问题。",
+      "核心价值不是一次生成效果，而是把重复劳动沉淀为可复用、可续跑、可审阅的内容生产流程。",
+    ],
+  },
+  {
+    title: "Auto Mail 外贸获客自动化工具",
+    type: "增长自动化 / 销售工作台",
+    fit: "能围绕业务增长做工具",
+    points: [
+      "把客户发现、邮箱挖掘、开发信生成、批量处理、客户档案和发信追踪放进同一条销售流程。",
+      "目标不是单独写邮件，而是减少销售在搜索、整理、复制和机械跟进上的时间消耗。",
+      "适合需要验证线索成本、销售效率和跟进连续性的 B2B 获客场景。",
+    ],
+  },
+  {
+    title: "Cyberpunk Company",
+    type: "多 Agent 控制台 / AI 治理中台",
+    fit: "具备组织级 AI 产品视角",
+    points: [
+      "面向多个 Agent、多个流程和多个业务目标同时运行的场景，设计目标、预算、审批、成本和审计控制面。",
+      "把管理对象从单个执行单元升级为业务目标与资源边界，解决组织敢不敢放大 AI 使用的问题。",
+      "可用于 CTO / 技术负责人岗位中关于平台化、治理边界和长期扩展性的讨论。",
+    ],
+  },
+];
+
+const workExperience = [
+  {
+    company: "海康威视",
+    period: "2019.08 - 2024.03",
+    title: "前端开发 / 政企业务项目交付",
+    points: [
+      "参与复杂政企项目评估、组件设计、开发维护、规范统一、错误监控和代码审核。",
+      "长期处理真实业务系统中的需求拆解、协作交付和可维护性问题，形成从页面实现到业务链路判断的能力迁移。",
+    ],
+  },
+  {
+    company: "悦跑圈及更早期项目经历",
+    period: "早期 - 2019",
+    title: "Web / 移动端 / 效率工具开发",
+    points: [
+      "经历 PC、移动端、SEO、商城、会员等级、库存、促销、运费和支付接入等真实经营场景。",
+      "沉淀 webpack 优化、Vue 脚手架、组件抽象、模板化和团队效率工具经验。",
+    ],
+  },
+];
+
+const capabilities = [
+  "需求澄清与业务流程建模",
+  "AI MVP 方案设计与落地",
+  "前端工程化与多端交付",
+  "Node.js / NestJS / API 编排",
+  "uni-app / Vue / TypeScript",
+  "权限、状态、异常与部署接手",
+  "Prompt 工作流与多 Agent 控制面",
+  "成本、审批、审计与治理设计",
+];
+---
+
+<BaseLayout
+  title="张泽江简历 | 产品经理 / AI 应用开发工程师 / CTO"
+  description="面向产品经理、AI 应用开发工程师、CTO / 技术合伙人岗位的一页版简历。"
+  keywords={["简历", "产品经理", "AI 应用开发工程师", "CTO", "AI 产品", "全栈交付"]}
+  path="/resume"
+>
+  <main class="resume-page">
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <div>
+          <h1>张泽江</h1>
+          <p class="resume-role">产品经理 | AI 应用开发工程师 | CTO / 技术合伙人</p>
+          <p class="resume-summary">
+            从复杂业务系统、互联网产品团队到 AI 自动化项目交付，核心优势是把真实业务问题拆成可验证、可上线、可持续维护的产品与工程闭环。
+            适合需要同时理解商业目标、产品路径和技术落地的岗位或早期团队。
+          </p>
+        </div>
+        <aside class="resume-contact">
+          <!-- 预留头像占位 -->
+          <div class="resume-avatar-placeholder" aria-label="头像占位">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="avatar-svg">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>头像占位</span>
+          </div>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href={githubUrl} target="_blank" rel="noreferrer">github.com/OliverPanda</a>
+        </aside>
+      </header>
+
+      <section class="resume-section">
+        <h2>核心定位</h2>
+        <div class="resume-core-profile">
+          <p>
+            我不是单纯“会写代码”的候选人，也不是只做需求文档的产品角色。更匹配的定位是：
+            在业务目标不完全清楚、AI 能力需要落地、工程链路需要稳定接手时，负责把方向判断、MVP 设计、系统实现和后续维护串起来。
+          </p>
+          <div class="resume-tag-row">
+            {profileTags.map((tag) => {
+              return (
+                <span>
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>代表项目</h2>
+        <div class="resume-project-list">
+          {projects.map((project) => (
+            <article class="resume-project">
+              <div class="resume-project-head">
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.type}</p>
+                </div>
+                <span>{project.fit}</span>
+              </div>
+              <ul>
+                {project.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="resume-section resume-split-section">
+        <div>
+          <h2>工作经历</h2>
+          <div class="resume-timeline">
+            {workExperience.map((item) => (
+              <article>
+                <div class="resume-timeline-head">
+                  <h3>{item.company}</h3>
+                  <span>{item.period}</span>
+                </div>
+                <p>{item.title}</p>
+                <ul>
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+        <aside>
+          <h2>能力清单</h2>
+          <div class="resume-capability-list">
+            {capabilities.map((item) => <span>{item}</span>)}
+          </div>
+        </aside>
+      </section>
+
+      <section class="resume-section resume-closing">
+        <h2>适合我的岗位画像</h2>
+        <p>
+          适合进入正在做 AI 产品化、内部效率系统、增长自动化、复杂业务系统重构或 0 到 1 产品验证的团队。
+          我能承担的价值不是只交付一个功能，而是帮助团队先判断该做哪一段、怎么做成最小闭环、上线后如何继续演进。
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

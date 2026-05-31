@@ -1,0 +1,162 @@
+---
+import "../styles/global.css";
+import {
+  buildMailto,
+  contactEmail,
+  defaultSeoKeywords,
+  githubUrl,
+  primaryNavigation,
+  siteDescription,
+  siteName,
+  siteTagline,
+  statusIndicator,
+} from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string[];
+  image?: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  keywords = defaultSeoKeywords,
+  image,
+  path = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+
+const genericInquiryHref = buildMailto("合作咨询｜先判断是否匹配", [
+  "你好，我想先判断一个合作方向是否匹配。",
+  "",
+  "我的业务类型：",
+  "当前阶段：",
+  "最想先解决的问题：",
+]);
+
+const siteOrigin = Astro.site ? Astro.site.toString() : "";
+const canonicalUrl = siteOrigin ? new URL(path, siteOrigin).toString() : undefined;
+const socialImage = image && siteOrigin ? new URL(image, siteOrigin).toString() : undefined;
+const mergedDescription = description || siteDescription;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || "https://plausible.io/js/script.js";
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC;
+const analyticsReady = Boolean(plausibleDomain || (umamiWebsiteId && umamiSrc));
+const pageClass = path === "/"
+  ? "page-home"
+  : path === "/case-studies"
+    ? "page-case-studies"
+    : path.startsWith("/projects/")
+      ? "page-project-detail"
+      : "page-generic";
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={mergedDescription} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow"} />
+    <meta name="author" content={siteName} />
+    <meta name="theme-color" content="#f6f1e9" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={path.startsWith("/projects/") ? "article" : "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={mergedDescription} />
+    <meta property="og:site_name" content={siteName} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={mergedDescription} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {plausibleDomain && <script defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
+    {umamiWebsiteId && umamiSrc && <script async defer data-website-id={umamiWebsiteId} src={umamiSrc}></script>}
+  </head>
+  <body class={pageClass}>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-brand-block">
+          <a class="brand" href="/">{siteName}</a>
+          <p class="brand-note">{siteTagline}</p>
+        </div>
+        <div class="header-side">
+          <nav class="header-nav" aria-label="主导航">
+            {primaryNavigation.map((item) => (
+              <a class:list={[item.href === "/cooperation" && "header-nav-cta"]} href={item.href}>{item.label}</a>
+            ))}
+          </nav>
+          <a class="status-indicator" href={statusIndicator.href}>{statusIndicator.text}</a>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-minimal">
+          <div>
+            <strong>{siteName}</strong>
+            <span>{siteTagline}</span>
+          </div>
+          <nav aria-label="页脚导航">
+            {primaryNavigation.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))}
+            <a href={genericInquiryHref}>邮件咨询</a>
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    {analyticsReady && (
+      <script is:inline>
+        {`
+          const readTrackProps = (element) => {
+            const props = {};
+            if (element.dataset.trackLocation) props.location = element.dataset.trackLocation;
+            if (element.dataset.trackProject) props.project = element.dataset.trackProject;
+            if (element.dataset.trackChannel) props.channel = element.dataset.trackChannel;
+            if (element.dataset.trackScenario) props.scenario = element.dataset.trackScenario;
+            return props;
+          };
+
+          document.addEventListener("click", (event) => {
+            const target = event.target instanceof Element
+              ? event.target.closest("[data-track-event]")
+              : null;
+
+            if (!target) return;
+
+            const eventName = target.dataset.trackEvent;
+            if (!eventName) return;
+
+            const props = readTrackProps(target);
+            if (typeof window.plausible === "function") {
+              window.plausible(eventName, { props });
+            }
+            if (window.umami && typeof window.umami.track === "function") {
+              window.umami.track(eventName, props);
+            }
+          });
+        `}
+      </script>
+    )}
+  </body>
+</html>

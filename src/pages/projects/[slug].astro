@@ -1,0 +1,276 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import { getCollection, render } from "astro:content";
+import { buildMailto } from "../../data/site";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const supportingMedia = project.data.supportingMedia ?? [];
+
+const seoKeywords = Array.from(
+  new Set([project.data.type, ...project.data.suitableFor, ...project.data.valueKeywords]),
+);
+
+const projectInquiryHref = buildMailto(`合作咨询｜${project.data.title}`, [
+  `你好，我看了 ${project.data.title} 这个案例，想继续聊类似合作。`,
+  "",
+  "我的业务类型：",
+  "当前阶段：",
+  "最接近的业务问题：",
+  "想先验证的结果：",
+]);
+---
+
+<BaseLayout
+  title={`${project.data.title} | Oliver Panda`}
+  description={project.data.summary}
+  keywords={seoKeywords}
+  image={project.data.heroImage}
+  path={`/projects/${project.id}/`}
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container project-hero-grid">
+        <div class="page-hero-copy project-hero-copy-main">
+          <a class="back-to-list-badge" href="/case-studies">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>返回案例研究</span>
+          </a>
+          <p class="eyebrow">{project.data.type}</p>
+          <h1>{project.data.title}</h1>
+          <p class="page-lead">{project.data.summary}</p>
+          <p class="project-scene-line"><strong>适用场景：</strong>{project.data.scenarioLead}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#client-value">先看客户价值</a>
+            <a class="button button-secondary" href="#roi">看 ROI 抓手</a>
+          </div>
+        </div>
+
+        <aside class="project-hero-side">
+          <article class="project-fact-panel">
+            <p class="eyebrow">快速判断</p>
+            <div class="fact-list">
+              <div>
+                <span>适合谁先看</span>
+                <strong>{project.data.roleFocus}</strong>
+              </div>
+              <div>
+                <span>最直接业务收益</span>
+                <strong>{project.data.directValues[0]?.text}</strong>
+              </div>
+              <div>
+                <span>第一阶段建议</span>
+                <strong>{project.data.firstStep}</strong>
+              </div>
+              <div>
+                <span>ROI 第一信号</span>
+                <strong>{project.data.roiSignals[0]?.text}</strong>
+              </div>
+            </div>
+          </article>
+
+          <MediaFrame
+            src={project.data.heroImage}
+            alt={`${project.data.title} 主视觉`}
+            caption="项目主视觉：帮助合作方快速识别这是哪一类业务交付场景。"
+            aspect="wide"
+            className="project-hero-media"
+          />
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="project-sticky-nav">
+          <a href="#background">项目背景</a>
+          <a href="#challenge">业务问题</a>
+          <a href="#solution">解决方案</a>
+          <a href="#client-value">客户价值</a>
+          <a href="#roi">ROI 抓手</a>
+          <a href="#lessons">经验总结</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container project-section-grid">
+        <div class="project-section-stack">
+          <article id="background" class="project-info-block">
+            <p class="eyebrow">项目背景 / 契机</p>
+            <h2>它是在什么业务背景下启动的</h2>
+            <p>{project.data.background}</p>
+          </article>
+
+          <article class="project-info-block emphasis-block">
+            <p class="eyebrow">为什么这类项目通常值得先做</p>
+            <h2>先切最值钱的一段，比一次性铺满整套系统更容易得到确定结果</h2>
+            <p>{project.data.talkFirst}</p>
+          </article>
+
+          <article id="challenge" class="project-info-block">
+            <p class="eyebrow">业务问题</p>
+            <h2>为什么它值得优先解决</h2>
+            <p>{project.data.challenge}</p>
+          </article>
+
+          <article id="solution" class="project-info-block">
+            <p class="eyebrow">解决方案</p>
+            <h2>我是怎么把它拆成可交付方案的</h2>
+            <p>{project.data.solution}</p>
+            <details class="technical-detail" open>
+              <summary>交付重点</summary>
+              <p>{project.data.contribution}</p>
+            </details>
+            <details class="technical-detail">
+              <summary>客户应重点关注什么</summary>
+              <p>{project.data.clientFocus}</p>
+            </details>
+          </article>
+
+          <article id="client-value" class="project-info-block">
+            <p class="eyebrow">客户价值</p>
+            <h2>它对客户真正值钱的地方</h2>
+            <p>{project.data.clientValue}</p>
+            <div class="value-grid">
+              {project.data.directValues.map((item) => (
+                <article>
+                  <span>{item.label}</span>
+                  <strong>{item.text}</strong>
+                </article>
+              ))}
+            </div>
+          </article>
+
+          <article class="project-info-block">
+            <p class="eyebrow">落地证据</p>
+            <h2>哪些信号说明它已经进入真实业务层</h2>
+            <ul class="bullet-list">
+              {project.data.resultAnchors.map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="proof-note">
+              <span>这类证据最重要的意义</span>
+              <strong>它说明交付对象不是一个 demo，而是业务团队可以继续审片、交接、返工或扩展的正式流程。</strong>
+            </div>
+          </article>
+
+          <article id="roi" class="project-info-block">
+            <p class="eyebrow">ROI 抓手</p>
+            <h2>适合怎么判断它值不值得做</h2>
+            <div class="roi-grid">
+              {project.data.roiSignals.map((item) => (
+                <article>
+                  <span>{item.label}</span>
+                  <strong>{item.text}</strong>
+                </article>
+              ))}
+            </div>
+          </article>
+
+          <article id="lessons" class="project-info-block">
+            <p class="eyebrow">落地经验总结</p>
+            <h2>这个项目留下了哪些可复用判断</h2>
+            <ul class="bullet-list">
+              {project.data.lessons.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+
+          <article class="project-info-block">
+            <p class="eyebrow">补充说明</p>
+            <Content />
+          </article>
+        </div>
+
+        <aside class="project-side-stack">
+          <article class="project-fact-panel">
+            <p class="eyebrow">项目速览</p>
+            <div class="fact-list">
+              <div>
+                <span>项目类型</span>
+                <strong>{project.data.type}</strong>
+              </div>
+              <div>
+                <span>适合客户</span>
+                <strong>{project.data.idealClient}</strong>
+              </div>
+              <div>
+                <span>业务阶段</span>
+                <strong>{project.data.businessStage}</strong>
+              </div>
+              <div>
+                <span>建议第一步</span>
+                <strong>{project.data.firstStep}</strong>
+              </div>
+            </div>
+          </article>
+
+          {project.data.heroVideo ? (
+            <div class="project-evidence-card">
+              <span>Evidence 01</span>
+              <MediaFrame
+                src={project.data.heroVideo}
+                alt={`${project.data.title} 演示视频`}
+                caption="项目演示视频：证明这不是静态概念，而是可实际运行和审阅的交付结果。"
+                kind="video"
+                aspect="landscape"
+              />
+            </div>
+          ) : null}
+
+          {supportingMedia.length ? (
+            supportingMedia.map((media, index) => (
+              <div class="project-evidence-card">
+                <span>Evidence {String(index + (project.data.heroVideo ? 2 : 1)).padStart(2, "0")}</span>
+                <MediaFrame
+                  src={media.src}
+                  alt={media.alt}
+                  caption={media.caption}
+                  kind={media.kind}
+                  aspect="landscape"
+                />
+              </div>
+            ))
+          ) : (
+            <div class="project-evidence-card">
+              <span>Evidence 01</span>
+              <MediaFrame
+                alt={`${project.data.title} 补充素材占位`}
+                caption="该案例的更多界面、流程图或视频素材暂未公开，当前先保留证据位。"
+                label="补充素材占位"
+                aspect="landscape"
+              />
+            </div>
+          )}
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band-copy">
+            <p class="eyebrow">继续沟通</p>
+            <h2>如果你的项目有类似问题，最稳的方式通常是先把最值钱的一段闭环跑通。</h2>
+            <p>第一次沟通里最有帮助的信息是：业务背景、当前卡点、为什么现在要解决，以及你最想先验证的结果。</p>
+          </div>
+          <div class="card-actions cta-band-actions">
+            <a class="button button-primary" href={projectInquiryHref}>按这个案例发起沟通</a>
+            <a class="button button-secondary" href="/cooperation">查看合作页</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

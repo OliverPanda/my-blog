@@ -1,0 +1,205 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MediaFrame from "../components/MediaFrame.astro";
+import { getCollection } from "astro:content";
+import { buildMailto, curatedTop5Ids } from "../data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projectMap = new Map(projects.map((project) => [project.id, project]));
+const featuredProjects = curatedTop5Ids.map((id) => projectMap.get(id)).filter(Boolean);
+---
+
+<BaseLayout
+  title="案例研究 | Oliver Panda"
+  description="面向商业合作方的深度案例研究页，展示项目背景、业务问题、解决方案、客户价值、ROI 抓手与落地经验。"
+  keywords={["案例研究", "项目背景", "客户价值", "ROI", "AI 交付案例"]}
+  image="/assets/images/park-rent-admin-dashboard.png"
+  path="/case-studies"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Case Studies</p>
+          <h1>让合作方真正下判断的，不是“我会什么”，而是这些项目怎么被做成、为什么值钱。</h1>
+          <p class="page-lead">
+            这一页按商业视角展开每个案例：先看项目背景和业务问题，再看解决方案、客户价值、ROI 抓手与交付经验，避免把项目写成内部架构文档。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="case-anchor-nav">
+          {featuredProjects.map((project) => (
+            <a href={`#${project.id}`}>{project.data.title}</a>
+          ))}
+        </div>
+        <div class="case-intro-strip">
+          <article>
+            <span>适合怎样使用这一页</span>
+            <strong>先跳到最接近你业务场景的案例，再看“业务问题 / 客户价值 / ROI 抓手”三块。</strong>
+          </article>
+          <article>
+            <span>这一页最重要的判断</span>
+            <strong>不是项目做得多复杂，而是它是否把真实业务里最值钱的一段闭环先跑通了。</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {featuredProjects.map((project, index) => {
+      const inquiryHref = buildMailto(`合作咨询｜${project.data.title}`, [
+        `你好，我想基于 ${project.data.title} 这个案例继续聊类似合作。`,
+        "",
+        "我的业务背景：",
+        "当前阶段：",
+        "最接近的业务问题：",
+        "最想先验证的结果：",
+      ]);
+
+      return (
+        <section id={project.id} class:list={["section", index % 2 === 0 ? "case-band-dark" : "case-band-light"]}>
+          <div class="container case-study-shell">
+            <div class="case-section-marker" aria-hidden="true">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{project.data.type}</strong>
+            </div>
+            <div class="case-study-head">
+              <div class="case-study-head-copy">
+                <p class="eyebrow">案例 {String(index + 1).padStart(2, "0")} · {project.data.type}</p>
+                <h2>{project.data.title}</h2>
+                <p class="case-study-lead">{project.data.summary}</p>
+              </div>
+              <div class="case-study-kpis quick-judgement-grid">
+                <article>
+                  <span>适合谁先看</span>
+                  <strong>{project.data.roleFocus}</strong>
+                </article>
+                <article>
+                  <span>为什么现在值得做</span>
+                  <strong>{project.data.talkFirst}</strong>
+                </article>
+                <article>
+                  <span>建议第一步</span>
+                  <strong>{project.data.firstStep}</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="case-study-grid">
+              <div class="case-study-copy">
+                <article class="case-study-block">
+                  <p class="eyebrow">业务问题</p>
+                  <h3>为什么这件事必须现在解决</h3>
+                  <p>{project.data.challenge}</p>
+                </article>
+
+                <article class="case-study-block">
+                  <p class="eyebrow">解决方案</p>
+                  <h3>我怎么把它拆成可上线的系统</h3>
+                  <p>{project.data.solution}</p>
+                </article>
+
+                <article class="case-study-block">
+                  <p class="eyebrow">客户价值</p>
+                  <h3>它为什么会对经营结果产生影响</h3>
+                  <p>{project.data.clientValue}</p>
+                </article>
+
+                <article class="case-study-block emphasis-block">
+                  <p class="eyebrow">为什么这类项目通常值得先做</p>
+                  <h3>先把最值钱的一段闭环跑通，比一次性铺满更容易看到回报</h3>
+                  <p>{project.data.cardReason}</p>
+                </article>
+
+                <div class="case-proof-grid">
+                  {project.data.directValues.map((item) => (
+                    <article>
+                      <span>{item.label}</span>
+                      <strong>{item.text}</strong>
+                    </article>
+                  ))}
+                </div>
+
+                <article class="case-study-block">
+                  <p class="eyebrow">落地证据</p>
+                  <h3>哪些信号说明它已经进入真实业务层</h3>
+                  <ul class="bullet-list">
+                    {project.data.resultAnchors.map((item) => <li>{item}</li>)}
+                  </ul>
+                </article>
+
+                <div class="case-detail-stack">
+                  <details class="technical-detail" open>
+                    <summary>交付重点</summary>
+                    <p>{project.data.contribution}</p>
+                  </details>
+                  <details class="technical-detail">
+                    <summary>适合什么样的客户先看</summary>
+                    <p>{project.data.clientFocus}</p>
+                  </details>
+                  <details class="technical-detail">
+                    <summary>第一阶段通常从哪里切入</summary>
+                    <p>{project.data.firstStep}</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="case-study-media-stack">
+                <div class="case-study-primary-media">
+                  <MediaFrame
+                    src={project.data.heroImage}
+                    alt={`${project.data.title} 主视觉`}
+                    caption="案例主视觉：用于快速判断这个项目承接的是哪类业务场景。"
+                    aspect="wide"
+                  />
+                </div>
+                {project.data.supportingMedia?.length ? (
+                  project.data.supportingMedia.slice(0, 2).map((media) => (
+                    <MediaFrame
+                      src={media.src}
+                      alt={media.alt}
+                      caption={media.caption}
+                      kind={media.kind}
+                      aspect="landscape"
+                    />
+                  ))
+                ) : (
+                  <MediaFrame
+                    alt={`${project.data.title} 更多案例素材占位`}
+                    caption="该案例的更多界面、流程图或演示视频将在后续版本继续补充，当前先保留证据位。"
+                    label="更多案例素材占位"
+                    aspect="landscape"
+                  />
+                )}
+              </div>
+            </div>
+
+            <div class="case-study-footer">
+              <div class="roi-grid">
+                {project.data.roiSignals.map((item) => (
+                  <article>
+                    <span>{item.label}</span>
+                    <strong>{item.text}</strong>
+                  </article>
+                ))}
+              </div>
+              <div class="case-lessons">
+                <p class="eyebrow">落地经验总结</p>
+                <ul>
+                  {project.data.lessons.map((lesson) => <li>{lesson}</li>)}
+                </ul>
+              </div>
+              <div class="card-actions case-study-actions">
+                <a class="button button-primary" href={inquiryHref}>讨论类似项目</a>
+                <a class="button button-secondary" href={`/projects/${project.id}/`}>看完整项目页</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </main>
+</BaseLayout>

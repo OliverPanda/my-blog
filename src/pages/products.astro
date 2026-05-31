@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MediaFrame from "../components/MediaFrame.astro";
+import { productLabEntries } from "../data/site";
+---
+
+<BaseLayout
+  title="实验产品 | Oliver Panda"
+  description="通过真实产品样板展示从业务问题、产品设计到工作流落地的全栈交付能力。"
+  keywords={["实验产品", "产品样板", "全栈交付", "AI 产品"]}
+  image="/assets/images/auto-mail-demo-frame.png"
+  path="/products"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">Product Lab</p>
+          <h1>这些独立产品，是我把能力做成完整闭环的样板间。</h1>
+          <p class="page-lead">
+            它们覆盖销售自动化、内容生产、多智能流程治理和孵化中工具，不只展示功能，而是展示我如何把隐性经验做成产品、流程和可复用资产。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container product-lab-stack">
+        {productLabEntries.map((item, index) => (
+          <article class:list={["product-lab-row", index % 2 === 1 && "product-lab-row-reverse"]}>
+            <MediaFrame
+              src={item.image}
+              alt={`${item.title} 产品展示图`}
+              caption={item.summary}
+              label={`${item.title} 产品占位图`}
+              aspect="landscape"
+              className="product-lab-media"
+            />
+            <div class="product-lab-copy">
+              <p class="eyebrow">{item.slug === "incubating" ? "Incubating" : "Product"}</p>
+              <h2>{item.title}</h2>
+              <p class="product-lab-summary">{item.summary}</p>
+              <p>{item.detail}</p>
+              <div class="card-actions">
+                <a class="button button-primary" href={item.href}>
+                  {item.slug === "incubating" ? "申请内测" : "查看产品细节"}
+                </a>
+                <a class="button button-secondary" href={item.secondaryHref}>{item.secondaryLabel}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band-copy">
+            <p class="eyebrow">合作延伸</p>
+            <h2>如果你想把类似能力注入自己的业务，我们可以直接从一个可验证的试点开始。</h2>
+            <p>产品样板最有价值的地方，不是“看起来像产品”，而是已经证明这些能力可以被包装成可持续运行的系统。</p>
+          </div>
+          <div class="card-actions cta-band-actions">
+            <a class="button button-primary" href="/cooperation">进入合作页</a>
+            <a class="button button-secondary" href="/case-studies">先看案例研究</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

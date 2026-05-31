@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { cooperationFaqs } from "../data/site";
+---
+
+<BaseLayout
+  title="常见合作问题 | Oliver Panda"
+  description="集中回答预算、周期、内部团队协作、适合从哪里开始等合作前最常见的问题。"
+  keywords={["合作 FAQ", "预算", "周期", "内部团队", "MVP"]}
+  path="/faq"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container page-hero-layout single-column-hero">
+        <div class="page-hero-copy">
+          <p class="eyebrow">FAQ</p>
+          <h1>合作前最常见的问题，先集中回答一遍。</h1>
+          <p class="page-lead">
+            这里不写空泛话术，只回答合作前最容易卡住判断的几个问题：该不该现在做、预算不大能不能先聊、内部有团队时怎么协作、什么时候更适合先做 MVP。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="decision-grid faq-grid single-column-grid">
+          {cooperationFaqs.map((item) => (
+            <article class="info-card faq-card">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

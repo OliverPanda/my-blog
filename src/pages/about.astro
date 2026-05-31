@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MediaFrame from "../components/MediaFrame.astro";
+import {
+  aboutPrinciples,
+  careerSnapshots,
+  expertiseCloud,
+  resumeHighlights,
+} from "../data/site";
+---
+
+<BaseLayout
+  title="关于 | Oliver Panda"
+  description="建立个人即品牌的合作信任：你将直接面对项目唯一负责人，获得业务判断、系统设计与交付落地的一体化合作。"
+  keywords={["关于", "独立 AI 架构师", "项目负责人", "合作信任"]}
+  path="/about"
+>
+  <main>
+    <section class="page-hero section">
+      <div class="container about-hero-grid">
+        <MediaFrame
+          alt="Oliver Panda 形象照占位"
+          caption="人物与工作场景照片待补充，目前先保留版位。"
+          label="人物主视觉占位"
+          aspect="portrait"
+          className="about-portrait-frame"
+        />
+
+        <div class="page-hero-copy">
+          <p class="eyebrow">About</p>
+          <h1>我 = 你项目的第一负责人。</h1>
+          <p class="page-lead">
+            我不是在搭一支被层层转述的外包团队，而是在构建一个由我设计、AI 辅助执行、对业务结果负责的超扁平交付系统。你从第一次沟通到最终上线，对话的人始终是同一个负责人。
+          </p>
+          <p>
+            这意味着业务问题不会在传递中失真，方案判断和交付细节也不会被拆散。对需要快速判断、快速推进、又不希望被反复转手的团队来说，这通常更高效。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">合作理念</p>
+          <h2>我更看重三件事</h2>
+        </div>
+        <div class="principle-grid">
+          {aboutPrinciples.map((item) => (
+            <article class="principle-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">履历锚点</p>
+          <h2>这些经历解释了为什么我更像偏交付的一线合作者</h2>
+        </div>
+
+        <div class="about-highlight-grid">
+          {resumeHighlights.map((item) => (
+            <article class="service-card">
+              <p class="eyebrow">{item.label}</p>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="timeline-list">
+          {careerSnapshots.map((item) => (
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span>{item.period}</span>
+                <h3>{item.company}</h3>
+              </div>
+              <div class="timeline-copy">
+                <p>{item.focus}</p>
+                <strong>{item.signal}</strong>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">能力标签</p>
+          <h2>这些能力不是为了堆名词，而是为了把项目从想法带到可运行状态</h2>
+        </div>
+        <div class="tag-cloud">
+          {expertiseCloud.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band-copy">
+            <p class="eyebrow">下一步</p>
+            <h2>如果你正在找一个能独立思考、全栈交付的 AI 合作方，我们应该谈谈。</h2>
+            <p>适合的合作通常都不是“先堆一套很大很全的东西”，而是先找出最值钱的一段，让结果先出现。</p>
+          </div>
+          <div class="card-actions cta-band-actions">
+            <a class="button button-primary" href="/cooperation">开始严肃对话</a>
+            <a class="button button-secondary" href="/case-studies">先看案例研究</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
